@@ -26,7 +26,7 @@ static int verify_bios(const char *path, RecompLauncherCBiosVerify *out) {
     }
     free(bytes);
     snprintf(out->detail,sizeof out->detail,out->ok ? "Matches this build's compiled BIOS." :
-             "BIOS does not match this build. Rebuild with your supported BIOS.");
+             "Select the supported CD-i player BIOS that matches this build.");
     return 1;
 }
 
@@ -84,7 +84,7 @@ int cdi_launcher_run(const char *initial_bios,const char *initial_disc,
     game.disc_verify=verify_disc;game.bios_verify=verify_bios;
     game.rom_patterns=kCdiRomPatterns;game.num_rom_patterns=2;
     game.boxart_path="assets/img/hotel-mario-title.png";
-    game.setup_wizard_supported=1;
+    game.setup_wizard_supported=0;
     game.has_mouse_controls=1;
     SetupContext context={config,config_path};
     game.persist_setup=persist_setup;game.persist_setup_ctx=&context;
