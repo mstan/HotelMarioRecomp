@@ -76,6 +76,9 @@ def main():
     for job in JOBS:
         parser.add_argument(f"--{job}-backend", choices=("HLE", "LLE"))
     parser.add_argument("--regenerate", action="store_true")
+    parser.add_argument("--profile", choices=("development", "player"), default="development",
+                        help="development keeps the engine's diagnostic rings and TCP debug server; "
+                             "player (required for release packages) has neither")
     args = parser.parse_args()
     if not args.cmake or not 1 <= args.jobs <= 64:
         parser.error("CMake is required; --jobs must be 1..64")
@@ -134,7 +137,8 @@ def main():
                         shutil.copyfile(source, destination)
         stamp.write_text(json.dumps(signature, indent=2) + "\n", encoding="utf-8")
     options = [f"-DCDIRECOMP_ROOT={engine}", f"-DCDI_BIOS_GENERATED_DIR={generated / 'bios'}",
-               f"-DCDI_GAME_GENERATED_DIR={generated / 'modules'}", f"-DRECOMP_UI_ROOT={args.ui.resolve()}"]
+               f"-DCDI_GAME_GENERATED_DIR={generated / 'modules'}", f"-DRECOMP_UI_ROOT={args.ui.resolve()}",
+               f"-DCDIRECOMP_DEVELOPMENT={'ON' if args.profile == 'development' else 'OFF'}"]
     for job in JOBS:
         backend = getattr(args, f"{job}_backend") or ("LLE" if args.reference else "HLE")
         options.append(f"-DCDI_{job.upper()}_BACKEND={backend}")

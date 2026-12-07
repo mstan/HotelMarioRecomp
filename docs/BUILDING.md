@@ -14,6 +14,8 @@ The driver builds the two pinned compiler tools under the selected build directo
 
 `--build-dir` and `--generated-dir` select explicit output locations. `--engine` and `--ui` are deliberate developer overrides; ordinary builds use the pinned root submodules. `--module-seeds` selects an observed catalog, and `--static-module-entries` omits observed entries. `--regenerate` repeats generation. No command opens an asset picker during automated builds.
 
+`--profile development` (default) keeps the engine's diagnostic rings and TCP debug server for tools and review builds. `--profile player` (Windows wrapper: `-BuildProfile player`) builds without either; release packages require it.
+
 `--reference` selects all LLE implementations. Individual `--video-backend`, `--loader-backend`, `--drawing-backend`, `--memory-backend`, `--service-backend`, `--streaming-backend`, `--board-backend` and `--gpu-backend` choices override that selection. Default builds retain the qualified HLE implementations.
 
 ## Checks
@@ -29,6 +31,6 @@ Engine component checks run from `cdirecomp/` without game assets. A built playe
 
 ## Runtime packages
 
-On Windows, `python tools/package.py --build build` creates the current-version ZIP in dist/. On Linux, `python3 tools/package.py --build build-linux` creates an AppImage using the pinned engine packaging tools. Windows also provides tools/package.ps1; Linux provides tools/package_appimage.sh.
+Build with `--profile player` first; the package step refuses a development build. On Windows, `python tools/package.py --build build` creates the current-version ZIP in dist/. On Linux, `python3 tools/package.py --build build-linux` creates an AppImage using the pinned engine packaging tools. Windows also provides tools/package.ps1; Linux provides tools/package_appimage.sh.
 
 The package audits the named target's source graph, link-time provenance, required dependencies and exact CD-i launcher asset manifest. Original firmware/discs, compilers, development tools and state/provenance sidecars are excluded. Source/build caches remain outside delivery folders. Keep only one verified current build per game in delivery folders, preserving saves and settings.
