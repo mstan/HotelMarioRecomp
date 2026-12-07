@@ -11,11 +11,12 @@ param(
     [ValidateSet("LLE", "HLE")][string]$StreamingBackend = "",
     [ValidateSet("LLE", "HLE")][string]$BoardBackend = "",
     [ValidateSet("LLE", "HLE")][string]$GpuBackend = "",
-    [ValidateRange(1,64)][int]$Jobs = 2
+    [ValidateRange(1,64)][int]$Jobs = 2,
+    [ValidateSet("development", "player")][string]$BuildProfile = "development"
 )
 $ErrorActionPreference = "Stop"
 $arguments = @("-3", (Join-Path $PSScriptRoot "build.py"), "--build-dir", $BuildDir,
-    "--generator", $Generator, "--jobs", $Jobs)
+    "--generator", $Generator, "--jobs", $Jobs, "--profile", $BuildProfile)
 foreach ($pair in @(@("bios",$Bios),@("disc",$Disc),@("engine",$Engine),@("cmake",$Cmake),
                     @("module-seeds",$ModuleSeeds),@("video-backend",$VideoBackend),
                     @("loader-backend",$LoaderBackend),@("drawing-backend",$DrawingBackend),
